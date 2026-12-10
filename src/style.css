@@ -298,6 +298,12 @@ h1 .accent {
 		font-size: clamp(2.2rem, 11vw, 3.6rem);
 	}
 
+	.eyebrow {
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-wrap: balance;
+	}
+
 	.hero {
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;

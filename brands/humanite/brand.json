@@ -1,11 +1,18 @@
 {
 	"name": "L’Humanité Social",
-	"nameParts": ["L’Humanité ", "Social"],
+	"nameParts": [
+		"L’Humanité ",
+		"Social"
+	],
 	"domain": "social.humanite.fr",
-	"colors": { "primary": "#e83d49" },
-	"appStore": { "appId": "", "url": "" },
-	"playStore": { "url": "https://play.google.com/store/apps/details?id=fr.humanite.social" },
-	"copy": {
-		"intro": "Découvrez L’Humanité Social, le réseau social de L’Humanité. Téléchargez l’application sur iPhone ou Android pour rejoindre la conversation."
+	"colors": {
+		"primary": "#e83d49"
+	},
+	"appStore": {
+		"appId": "",
+		"url": ""
+	},
+	"playStore": {
+		"url": "https://play.google.com/store/apps/details?id=fr.humanite.social"
 	}
 }

@@ -122,6 +122,7 @@ export async function renderValues(brand) {
 		nameAccent: escapeHtml(brand.nameParts[1]),
 		eyebrow: text('eyebrow'),
 		headline: text('headline'),
+		headlineAccent: text('headlineAccent'),
 		intro: text('intro'),
 		qrTitle: text('qrTitle'),
 		qrText: text('qrText'),

@@ -1,11 +1,18 @@
 {
 	"name": "Radio FG Social",
-	"nameParts": ["Radio FG ", "Social"],
+	"nameParts": [
+		"Radio FG ",
+		"Social"
+	],
 	"domain": "social.radiofg.com",
-	"colors": { "primary": "#df002c" },
-	"appStore": { "appId": "", "url": "" },
-	"playStore": { "url": "https://play.google.com/store/apps/details?id=social.radiofg.app" },
-	"copy": {
-		"intro": "Découvrez Radio FG Social, le réseau social de Radio FG. Téléchargez l’application sur iPhone ou Android pour rejoindre la conversation."
+	"colors": {
+		"primary": "#df002c"
+	},
+	"appStore": {
+		"appId": "",
+		"url": ""
+	},
+	"playStore": {
+		"url": "https://play.google.com/store/apps/details?id=social.radiofg.app"
 	}
 }
