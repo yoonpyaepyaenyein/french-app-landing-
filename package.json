@@ -1,0 +1,21 @@
+{
+	"name": "french-app-landing",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Static \"get the app\" landing pages that the French Mastodon servers redirect / and /explore to.",
+	"type": "module",
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"dev": "vite --mode ouest-france",
+		"build": "node scripts/build-all.mjs",
+		"build:brand": "vite build --mode",
+		"preview": "vite preview --mode ouest-france",
+		"check:routes": "sh scripts/check-routes.sh"
+	},
+	"devDependencies": {
+		"qrcode": "^1.5.4",
+		"vite": "^6.4.1"
+	}
+}

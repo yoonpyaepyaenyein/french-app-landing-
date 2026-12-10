@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{lang}}">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{title}}</title>
+		<meta name="description" content="{{description}}" />
+		<meta name="theme-color" content="{{brandColor}}" />
+		<link rel="canonical" href="{{pageUrl}}" />
+		<link rel="icon" type="image/png" href="./brands/{{id}}/app-icon.png" />
+		<link rel="apple-touch-icon" href="./brands/{{id}}/app-icon.png" />
+		{{smartAppBanner}}
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="{{locale}}" />
+		<meta property="og:site_name" content="{{name}}" />
+		<meta property="og:url" content="{{pageUrl}}" />
+		<meta property="og:title" content="{{shareTitle}}" />
+		<meta property="og:description" content="{{description}}" />
+		<meta property="og:image" content="{{shareImage}}" />
+		<meta name="twitter:card" content="summary" />
+		<link rel="stylesheet" href="./src/style.css" />
+		<style>
+			:root { --brand: {{brandColor}}; }
+		</style>
+	</head>
+	<body data-brand="{{id}}">
+		<header class="site-header frame">
+			<img src="./brands/{{id}}/app-icon.png" alt="" width="40" height="40" />
+			<span class="brand-name">{{nameMain}}<strong>{{nameAccent}}</strong></span>
+		</header>
+
+		<main class="hero frame">
+			<section class="hero-copy" aria-labelledby="title">
+				<p class="eyebrow">{{eyebrow}}</p>
+				<h1 id="title">{{headline}}<span class="accent">.</span></h1>
+				<p class="intro">{{intro}}</p>
+				<div class="stores">
+				{{storeBadges}}
+				</div>
+				<div class="qr">
+					<div class="qr-code" role="img" aria-label="{{qrLabel}}">{{qrSvg}}</div>
+					<p><strong>{{qrTitle}}</strong> {{qrText}}</p>
+				</div>
+			</section>
+
+			<div class="hero-art" aria-hidden="true">
+				<div class="app-tile">
+					<img src="./brands/{{id}}/app-icon.png" alt="" width="1024" height="1024" fetchpriority="high" />
+				</div>
+			</div>
+		</main>
+
+		<footer class="site-footer frame">
+			<span class="footer-brand">{{name}}</span>
+			<nav class="footer-links">
+				<a href="/privacy-policy">{{privacy}}</a>
+				<a href="/auth/sign_in" data-testid="moderator-sign-in">{{moderation}}</a>
+			</nav>
+		</footer>
+	</body>
+</html>

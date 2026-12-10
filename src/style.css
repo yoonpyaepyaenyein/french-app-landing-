@@ -1,0 +1,328 @@
+/* One layout for every brand. A brand only sets --brand (from
+   brands/<id>/brand.json); every other colour derives from it or from the
+   neutral palette below. */
+:root {
+	color-scheme: light;
+	--paper: #faf9f7;
+	--ink: #201e1d;
+	--muted: #58514e;
+	--line: #e5dfd9;
+	--brand-light: color-mix(in srgb, var(--brand) 82%, white);
+	--brand-deep: color-mix(in srgb, var(--brand) 84%, black);
+	--radius: clamp(1.25rem, 2.2vw, 2rem);
+	--badge-height: 50px;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	min-height: 100vh;
+	min-height: 100dvh;
+	margin: 0;
+	display: grid;
+	/* minmax(0, 1fr): the column must not grow to fit its widest content. */
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto 1fr auto;
+}
+
+img,
+svg {
+	display: block;
+}
+
+.frame {
+	width: min(calc(100% - 6rem), 76rem);
+	margin-inline: auto;
+}
+
+a:focus-visible {
+	outline: 3px solid #005fcc;
+	outline-offset: 4px;
+	border-radius: 0.25rem;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.site-header {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: 1.25rem;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.1rem;
+	font-weight: 650;
+}
+
+.site-header img {
+	width: 40px;
+	height: 40px;
+	border-radius: 0.7rem;
+	box-shadow: 0 0 0 1px var(--line);
+}
+
+.brand-name strong {
+	color: var(--brand);
+}
+
+/* Hero -------------------------------------------------------------------- */
+
+.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(2.5rem, 6vw, 6rem);
+	padding-block: clamp(2.5rem, 7vh, 5.5rem);
+}
+
+.eyebrow {
+	margin: 0 0 1rem;
+	color: var(--brand);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+h1 {
+	margin: 0;
+	font-family: Georgia, 'Times New Roman', serif;
+	/* One line at every width: "Retrouvez-vous" must not break at its hyphen. */
+	font-size: clamp(2.4rem, 4.7vw, 5.5rem);
+	font-weight: 700;
+	letter-spacing: -0.05em;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+h1 .accent {
+	color: var(--brand);
+}
+
+.intro {
+	max-width: 34ch;
+	margin: 1.5rem 0 2rem;
+	color: var(--muted);
+	font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+/* Store badges ------------------------------------------------------------ */
+
+.stores {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.625rem;
+}
+
+.store {
+	display: inline-flex;
+	border-radius: 0.55rem;
+}
+
+.store img {
+	height: var(--badge-height);
+	width: auto;
+}
+
+/* Google's badge carries its own clear space around the artwork, so it is
+   drawn larger and pulled in vertically to look the same height as Apple's.
+   Only vertically: a side margin would push it past the column edge when the
+   badges wrap onto two lines. */
+.store-android img {
+	height: calc(var(--badge-height) * 1.32);
+	margin-block: calc(var(--badge-height) * -0.16);
+}
+
+/* A store that has no link yet: same footprint as a badge, clearly inert. */
+.store-soon {
+	display: inline-flex;
+	align-items: center;
+	height: var(--badge-height);
+	padding-inline: 1.1rem;
+	border: 1px dashed #b9b0aa;
+	border-radius: 0.55rem;
+	color: var(--muted);
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.store {
+		transition: transform 140ms ease;
+	}
+
+	.store:hover {
+		transform: translateY(-2px);
+	}
+}
+
+/* Desktop QR code --------------------------------------------------------- */
+
+.qr {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	max-width: 26rem;
+	margin-top: 2.25rem;
+	padding: 0.875rem;
+	border: 1px solid var(--line);
+	border-radius: 1rem;
+	background: #ffffff;
+}
+
+.qr-code {
+	flex: none;
+	width: 88px;
+	height: 88px;
+}
+
+.qr-code svg {
+	width: 100%;
+	height: 100%;
+}
+
+.qr p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+
+.qr strong {
+	display: block;
+	color: var(--ink);
+}
+
+/* Art panel --------------------------------------------------------------- */
+
+.hero-art {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1.06;
+	overflow: hidden;
+	border-radius: var(--radius);
+	background: radial-gradient(
+		ellipse at 45% 35%,
+		var(--brand-light) 0%,
+		var(--brand) 62%,
+		var(--brand-deep) 100%
+	);
+}
+
+.hero-art::before,
+.hero-art::after {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	width: 74%;
+	aspect-ratio: 1;
+	border: 1px solid rgb(255 255 255 / 33%);
+	border-radius: 50%;
+}
+
+.hero-art::after {
+	width: 102%;
+}
+
+.app-tile {
+	width: 44%;
+	overflow: hidden;
+	border-radius: 23%;
+	transform: rotate(-9deg);
+	background: #ffffff;
+	box-shadow:
+		0 1.5rem 3rem rgb(0 0 0 / 28%),
+		0 0 0 1px rgb(255 255 255 / 50%);
+}
+
+.app-tile img {
+	width: 100%;
+	height: auto;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.site-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	padding-block: 1.25rem;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+}
+
+.footer-links a {
+	color: var(--muted);
+	text-underline-offset: 0.2em;
+}
+
+.footer-links a:hover {
+	color: var(--brand);
+}
+
+/* Phones and tablets ------------------------------------------------------ */
+
+/* No QR code where the visitor can install directly. */
+@media (max-width: 52rem), (pointer: coarse) {
+	.qr {
+		display: none;
+	}
+}
+
+@media (max-width: 52rem) {
+	.frame {
+		width: min(calc(100% - 2.5rem), 36rem);
+	}
+
+	h1 {
+		font-size: clamp(2.2rem, 11vw, 3.6rem);
+	}
+
+	.hero {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 2.5rem;
+		padding-block: 2.25rem 2.5rem;
+	}
+
+	/* The badges are the point of the page: keep them in the first screen,
+	   and keep the art short beneath them. */
+	.hero-art {
+		aspect-ratio: 2;
+	}
+
+	.app-tile {
+		width: 30%;
+	}
+
+	.site-footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+@media (max-width: 25rem) {
+	:root {
+		--badge-height: 44px;
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"name": "Ouest-France Social",
+	"nameParts": ["Ouest-France ", "Social"],
+	"domain": "social.ouest-france.fr",
+	"colors": { "primary": "#e2001a" },
+	"appStore": { "appId": "6841987328", "url": "https://apps.apple.com/fr/app/id6841987328" },
+	"playStore": { "url": "https://play.google.com/store/apps/details?id=social.ouestfrance.app" },
+	"copy": {
+		"intro": "Découvrez Ouest-France Social, le réseau social d’Ouest-France. Téléchargez l’application sur iPhone ou Android pour rejoindre la conversation."
+	}
+}

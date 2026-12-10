@@ -1,0 +1,19 @@
+{
+	"lang": "fr",
+	"locale": "fr_FR",
+	"title": "{name} — Télécharger l’application",
+	"description": "Téléchargez l’application {name} sur iPhone et Android.",
+	"shareTitle": "{name} — Retrouvez-vous.",
+	"eyebrow": "Gratuit sur iPhone et Android",
+	"headline": "Retrouvez-vous",
+	"intro": "Téléchargez l’application {name} sur iPhone ou Android pour rejoindre la conversation.",
+	"appStoreLabel": "Télécharger dans l’App Store",
+	"playStoreLabel": "Disponible sur Google Play",
+	"appStoreSoon": "Bientôt sur l’App Store",
+	"playStoreSoon": "Bientôt sur Google Play",
+	"qrTitle": "Sur ordinateur ?",
+	"qrText": "Scannez ce code avec votre téléphone pour installer l’application.",
+	"qrLabel": "QR code vers la page de téléchargement de {name}",
+	"privacy": "Politique de confidentialité",
+	"moderation": "Espace modération"
+}

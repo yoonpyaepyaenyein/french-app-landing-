@@ -1,0 +1,8 @@
+{
+	"name": "PouetSocial",
+	"nameParts": ["Pouet", "Social"],
+	"domain": "pouetfrance.social",
+	"colors": { "primary": "#e2001a" },
+	"appStore": { "appId": "", "url": "" },
+	"playStore": { "url": "https://play.google.com/store/apps/details?id=com.ouestfrance.app" }
+}
